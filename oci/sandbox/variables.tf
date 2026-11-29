@@ -22,3 +22,9 @@ variable "x86_node_shape" {
   type    = string
   default = "VM.Standard.E2.1.Micro"
 }
+
+variable "cnpg_backups_user_email" {
+  description = "Primary email for the cnpg-backups service user (required by identity domains)"
+  type        = string
+  default     = "ben.konicek+cnpg-backups@gmail.com"
+}
