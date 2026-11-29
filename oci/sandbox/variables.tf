@@ -28,3 +28,9 @@ variable "cnpg_backups_user_email" {
   type        = string
   default     = "ben.konicek+cnpg-backups@gmail.com"
 }
+
+variable "group_wishlist_uploads_user_email" {
+  description = "Primary email for the group-wishlist-uploads service user (required by identity domains)"
+  type        = string
+  default     = "ben.konicek+group-wishlist-uploads@gmail.com"
+}
