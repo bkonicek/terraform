@@ -8,11 +8,13 @@ resource "oci_objectstorage_bucket" "group_wishlist_uploads" {
   namespace      = data.oci_objectstorage_namespace.ns.namespace
   name           = "sandbox-oci-bk-group-wishlist-uploads"
   access_type    = "NoPublicAccess"
-  versioning     = "Enabled"
+  # OCI can't return a bucket to "Disabled" once versioning has been enabled; "Suspended" stops
+  # new versions from being created.
+  versioning = "Suspended"
 }
 
-# Versioning makes an accidental overwrite or delete recoverable; expiring previous versions
-# keeps them from accumulating against the free-tier storage allowance.
+# Clears out the versions that were created while versioning was enabled so they don't keep
+# counting against the free-tier storage allowance. Once they have aged out this rule is a no-op.
 resource "oci_objectstorage_object_lifecycle_policy" "group_wishlist_uploads_lifecycle" {
   depends_on = [oci_identity_policy.objectstorage_lifecycle_service]
 
