@@ -23,3 +23,12 @@ output "cnpg_backups_s3_endpoint" {
   description = "S3-compatible endpoint URL for the barman-cloud ObjectStore (region is var.region)"
   value       = "https://${data.oci_objectstorage_namespace.ns.namespace}.compat.objectstorage.${var.region}.oraclecloud.com"
 }
+
+output "group_wishlist_uploads_bucket_name" {
+  value = oci_objectstorage_bucket.group_wishlist_uploads.name
+}
+
+output "objectstorage_s3_endpoint" {
+  description = "S3-compatible endpoint URL for Object Storage (region is var.region)"
+  value       = "https://${data.oci_objectstorage_namespace.ns.namespace}.compat.objectstorage.${var.region}.oraclecloud.com"
+}
