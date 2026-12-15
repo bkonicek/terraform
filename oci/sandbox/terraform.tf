@@ -11,11 +11,17 @@ terraform {
     }
   }
 
-  cloud {
-    organization = "bkonicek-personal"
-    workspaces {
-      name = "oci-sandbox"
-    }
-    hostname = "app.terraform.io"
+  backend "kubernetes" {
+    secret_suffix = "oci-sandbox-state"
+    namespace     = "terraform"
+    config_path    = "~/.kube/config"
   }
+
+  # cloud {
+  #   organization = "bkonicek-personal"
+  #   workspaces {
+  #     name = "oci-sandbox"
+  #   }
+  #   hostname = "app.terraform.io"
+  # }
 }
